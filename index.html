@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ScrapDig Waste Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    #score {
+      font-size: 24px;
+      margin-top: 10px;
+    }
+
+    .waste {
+      width: 50px;
+      height: 50px;
+      background: limegreen;
+      position: absolute;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #gameOver {
+      display: none;
+      font-size: 28px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>♻ ScrapDig Waste Warrior</h2>
+<div id="score">Score: 0</div>
+<div id="gameOver"></div>
+
+<script>
+let score = 0;
+let gameDuration = 30000;
+let startTime = Date.now();
+
+function createWaste() {
+  if (Date.now() - startTime > gameDuration) {
+    endGame();
+    return;
+  }
+
+  let waste = document.createElement("div");
+  waste.classList.add("waste");
+
+  waste.style.left = Math.random() * (window.innerWidth - 50) + "px";
+  waste.style.top = "0px";
+
+  document.body.appendChild(waste);
+
+  let fall = setInterval(() => {
+    let top = parseInt(waste.style.top);
+    waste.style.top = top + 5 + "px";
+
+    if (top > window.innerHeight) {
+      waste.remove();
+      clearInterval(fall);
+    }
+  }, 20);
+
+  waste.onclick = function() {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+    waste.remove();
+    clearInterval(fall);
+  };
+}
+
+function endGame() {
+  document.getElementById("gameOver").style.display = "block";
+  document.getElementById("gameOver").innerHTML =
+    "🔥 Time's Up! Final Score: " + score +
+    "<br><br>Scan again to play!";
+}
+
+setInterval(createWaste, 800);
+</script>
+
+</body>
+</html>
